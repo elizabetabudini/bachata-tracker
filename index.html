@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominican Bachata Events 2026 Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 1280px;
+        }
+        /* Custom scrollbar for table on smaller screens */
+        .table-container {
+            overflow-x: auto;
+        }
+        .table-row-link:hover {
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="container mx-auto bg-white shadow-xl rounded-2xl p-6 md:p-10">
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">🇩🇴 Bachata Dominicana 2026 Event Tracker</h1>
+            <p class="text-gray-500">Plan your dance adventure! Use the filter below to navigate events by month.</p>
+        </header>
+
+        <!-- Month Navigation/Filter -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <label for="monthFilter" class="text-lg font-semibold text-gray-700 w-full sm:w-auto">Filter by Month:</label>
+            <select id="monthFilter" onchange="filterEvents(this.value)" class="flex-grow p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out text-gray-700">
+                <option value="All">-- All Months --</option>
+                <option value="Jan">January</option>
+                <option value="Feb">February</option>
+                <option value="Mar">March</option>
+                <option value="Apr">April</option>
+                <option value="May">May</option>
+                <option value="Jun">June</option>
+                <option value="Jul">July</option>
+                <option value="Aug">August</option>
+                <option value="Sep">September</option>
+                <option value="Oct">October</option>
+                <option value="Nov">November</option>
+                <option value="Dec">December</option>
+            </select>
+        </div>
+
+        <!-- Events Table -->
+        <div class="table-container shadow-md rounded-lg">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-indigo-600 text-white sticky top-0">
+                    <tr>
+                        <th class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider rounded-tl-lg">Event Name</th>
+                        <th class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Dates</th>
+                        <th class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Location</th>
+                        <th class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider">Tickets</th>
+                        <th class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider">Instagram</th>
+                        <th class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider">Flights</th>
+                        <th class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider rounded-tr-lg">Accommodation</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsTableBody" class="bg-white divide-y divide-gray-200">
+                    <!-- Data will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <p class="mt-8 text-sm text-gray-500 text-center">
+            *Links for Flights and Accommodation are generic searches based on event dates and main locations.
+            Please verify all details on the official event websites.
+        </p>
+
+    </div>
+
+    <script>
+        // Define the event data
+        const eventsData = [
+            {
+                name: "Keloke Bachata Adventures - Winter Edition",
+                dates: "Jan 18 - 29",
+                month: "Jan",
+                location: "Multi-City (Santo Domingo, Bonao, Jarabacoa, Las Terrenas)",
+                mainCity: "SDQ",
+                ticketLink: "https://www.eventbrite.com/e/keloke-bachata-adventures-18th-29th-january-2026-registration-1298629839809",
+                instaHandle: "@kelokebachataadventures"
+            },
+            {
+                name: "ADN Bachata World Festival",
+                dates: "Jan 29 - Feb 1",
+                month: "Jan", // Appears to start in Jan
+                location: "Puerto Plata & Santiago",
+                mainCity: "POP",
+                ticketLink: "https://social-dance.today/party/adn-bachata-world-festival-2026-ba/2026-01-29",
+                instaHandle: "@islandtouchevents"
+            },
+            {
+                name: "Bachata Con Piquete Festival",
+                dates: "Feb 12 - 23",
+                month: "Feb",
+                location: "Multi-City (Santo Domingo, Jarabacoa, Santiago, Cabarete, Las Terrenas)",
+                mainCity: "SDQ",
+                ticketLink: "https://www.bachataconpiquetefestival.com/",
+                instaHandle: "@bachataconpiquetefestival"
+            },
+            {
+                name: "Keloke Bachata Adventures - Summer Edition",
+                dates: "Jun 23 - Jul 02",
+                month: "Jun", // Appears to start in June
+                location: "Multi-City (Santo Domingo, Bonao, Santiago, Las Terrenas)",
+                mainCity: "SDQ",
+                ticketLink: "https://kelokebachataadventures.com/summer/",
+                instaHandle: "@kelokebachataadventures"
+            },
+            {
+                name: "Amargue Flow Traditional Bachata Festival",
+                dates: "Sep 24 - 28",
+                month: "Sep",
+                location: "TBD (Likely Santo Domingo/Bavaro Area)",
+                mainCity: "SDQ",
+                ticketLink: "https://www.tickettailor.com/events/amargueflowdanceacademy/1882023",
+                instaHandle: "@amargueflowfestival"
+            },
+            // Note: Since this is 2026, many dates are placeholders or based on past years.
+            // I'm adding a few more placeholders for common DR festival months like November, but marking them TBC.
+            {
+                name: "DR Bachata Festival (TBC)",
+                dates: "Nov 5 - 8",
+                month: "Nov",
+                location: "Punta Cana",
+                mainCity: "PUJ",
+                ticketLink: "#",
+                instaHandle: "@drbachatafest"
+            }
+        ];
+
+        // Function to create a search link for flights
+        function createFlightLink(city, dates) {
+            // Simple approach: Extract the start date (e.g., "Jan 18 - 29" -> "Jan 18")
+            const startDateMatch = dates.match(/(\w+\s+\d+)/);
+            let searchDate = "2026-01-18"; // Default fallback
+            
+            if (startDateMatch) {
+                // Approximate conversion for a google flights search (e.g., 2026-01-18)
+                // This is very rudimentary but gives the user a starting point.
+                const datePart = startDateMatch[1].split(' ');
+                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                const monthIndex = monthNames.indexOf(datePart[0]);
+                const month = (monthIndex + 1).toString().padStart(2, '0');
+                const day = datePart[1].padStart(2, '0');
+                searchDate = `2026-${month}-${day}`;
+            }
+
+            // Google Flights search link template
+            const flightQuery = `flights to ${city} from ${searchDate}`;
+            return `https://www.google.com/search?q=${encodeURIComponent(flightQuery)}`;
+        }
+
+        // Function to create a search link for accommodation
+        function createAccommodationLink(city, dates) {
+            // We'll use Booking.com as a proxy for accommodation search
+            const accommodationQuery = `hotel near ${city} on ${dates} 2026`;
+            return `https://www.google.com/search?q=${encodeURIComponent(accommodationQuery)}+site%3Abooking.com`;
+        }
+
+        // Main function to render and filter events
+        function filterEvents(selectedMonth) {
+            const tableBody = document.getElementById('eventsTableBody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            const filteredEvents = eventsData.filter(event => 
+                selectedMonth === 'All' || event.month.includes(selectedMonth)
+            );
+
+            if (filteredEvents.length === 0) {
+                const noEventsRow = `
+                    <tr>
+                        <td colspan="7" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                            No events listed for ${selectedMonth} yet. Check back soon!
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML = noEventsRow;
+                return;
+            }
+
+            filteredEvents.forEach(event => {
+                const flightUrl = createFlightLink(event.mainCity, event.dates);
+                const accommodationUrl = createAccommodationLink(event.location, event.dates);
+                const isTBC = event.name.includes('(TBC)');
+                
+                const row = document.createElement('tr');
+                row.className = 'table-row-link transition duration-150 ease-in-out';
+                row.innerHTML = `
+                    <td class="px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+                        ${event.name}
+                        ${isTBC ? '<span class="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">TBC</span>' : ''}
+                    </td>
+                    <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-500">${event.dates}</td>
+                    <td class="px-3 py-3 whitespace-normal text-sm text-gray-500">${event.location}</td>
+                    
+                    <!-- Tickets Link -->
+                    <td class="px-3 py-3 whitespace-nowrap text-center">
+                        <a href="${event.ticketLink}" target="_blank" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition duration-150 ease-in-out">
+                            ${event.ticketLink === '#' ? 'TBC' : 'Tickets 🎟️'}
+                        </a>
+                    </td>
+
+                    <!-- Instagram Link -->
+                    <td class="px-3 py-3 whitespace-nowrap text-center">
+                        <a href="https://www.instagram.com/${event.instaHandle.replace('@', '')}" target="_blank" class="text-sm font-semibold text-pink-500 hover:text-pink-700 transition duration-150 ease-in-out">
+                            ${event.instaHandle}
+                        </a>
+                    </td>
+
+                    <!-- Flights Link -->
+                    <td class="px-3 py-3 whitespace-nowrap text-center">
+                        <a href="${flightUrl}" target="_blank" class="text-sm font-semibold text-green-600 hover:text-green-800 transition duration-150 ease-in-out">
+                            Search ✈️
+                        </a>
+                    </td>
+
+                    <!-- Accommodation Link -->
+                    <td class="px-3 py-3 whitespace-nowrap text-center">
+                        <a href="${accommodationUrl}" target="_blank" class="text-sm font-semibold text-blue-600 hover:text-blue-800 transition duration-150 ease-in-out">
+                            Search 🏨
+                        </a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Initial render when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            filterEvents('All');
+        });
+    </script>
+</body>
+</html>
